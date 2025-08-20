@@ -1,0 +1,359 @@
+.root {
+    -fx-base: #f0f0f0;
+    -fx-background: #f0f0f0;
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: white;
+    -fx-text-fill: black;
+}
+
+.firma-list-cell {
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-padding: 10px;
+    -fx-margin: 5px 0;
+}
+
+.firma-adi-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.sektor-label,
+.uye-no-label,
+.firma-no-label {
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0; /* Match table border */
+    -fx-border-width: 0 0 1px 0; /* Only bottom border for header background */
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #e0e0e0; /* Match table border */
+    -fx-border-width: 0 1px 0 0; /* Right border for individual headers */
+    -fx-padding: 8px 5px; /* More padding for headers */
+}
+
+.table-view .table-cell{
+    -fx-padding: 8px 5px; /* More padding for cells */
+    -fx-border-color: #e0e0e0; /* Match table border */
+    -fx-border-width: 0 1px 1px 0;
+}
+
+.table-row-cell:odd{
+    -fx-background-color: #f9f9f9; /* Slightly different shade for odd rows */
+}
+
+.table-row-cell:even{
+    -fx-background-color: #ffffff; /* Original background for even rows */
+}
+
+.label {
+    -fx-text-fill: #333333;
+}
+
+.button {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-border-color: #007bff;
+    -fx-border-radius: 5;
+}
+
+.button:hover {
+    -fx-background-color: #0056b3;
+}
+
+.button:focused {
+    -fx-border-color: #0056b3; /* A slightly darker blue for contrast */
+    -fx-border-width: 3px;     /* Thicker border */
+    -fx-border-radius: 5;
+    -fx-effect: dropshadow(gaussian, #0056b3, 5, 0.5, 0, 0); /* Optional: add a subtle glow */
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-control-inner-background: white;
+    -fx-text-fill: #333333;
+    -fx-prompt-text-fill: #888888;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+}
+
+.list-view {
+    -fx-control-inner-background: white;
+    -fx-text-fill: #333333;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+}
+
+.list-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: white;
+}
+
+.list-cell:filled:selected, .list-cell:filled:selected:hover {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #007bff;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Genel VBox arka planı */
+.vbox {
+    -fx-background-color: #f0f2f5;
+}
+
+/* GridPane içindeki Label'lar için */
+.grid-pane .label {
+    -fx-text-fill: #555555;
+}
+
+/* Login View Specific Styles */
+.login-container {
+    -fx-background-color: linear-gradient(to bottom right, #e0eafc, #cfdef3);
+}
+
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+    -fx-padding: 40;
+}
+
+.login-header {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+.datetime-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666;
+}
+
+.login-button {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 25;
+    -fx-effect: dropshadow(gaussian, rgba(0,123,255,0.3), 5, 0.5, 0, 0);
+}
+
+.login-button:hover {
+    -fx-background-color: #0056b3;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.settings-button {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 25;
+}
+
+.settings-button:hover {
+    -fx-background-color: #5a6268;
+}
+
+.close-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #666;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+}
+
+.close-button:hover {
+    -fx-text-fill: #333;
+}
+
+
+/* TableView specific styles for light mode */
+.table-view {
+    -fx-base: #ffffff;
+    -fx-control-inner-background: #ffffff;
+    -fx-background-color: #ffffff;
+    -fx-table-cell-border-color: #e0e0e0;
+    -fx-table-header-border-color: #e0e0e0;
+    -fx-border-color: #e0e0e0; /* Add border to the table itself */
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0; /* Match table border */
+    -fx-border-width: 0 0 1px 0; /* Only bottom border for header background */
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #333333;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #e5e5e5;
+}
+
+/* TableView içindeki hücreler için */
+.table-view .table-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: #ffffff;
+}
+
+/* UserManagementView specific button styles */
+#newUserButton, #editUserButton, #deleteUserButton, #handleGoBack {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-background-radius: 5;
+    -fx-padding: 8 15;
+}
+
+#newUserButton:hover, #editUserButton:hover, #deleteUserButton:hover, #handleGoBack:hover {
+    -fx-background-color: #5a6268;
+}
+
+/* FirmaDetayView specific button styles */
+#newEgitimButton, #editEgitimButton, #deleteEgitimButton,
+#newBilgiButton, #editBilgiButton, #deleteBilgiButton,
+#newBelgeButton, #editBelgeButton, #deleteBelgeButton,
+#handleGoToMainMenu {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-background-radius: 4;
+    -fx-padding: 6 15;
+}
+
+#newEgitimButton:hover, #editEgitimButton:hover, #deleteEgitimButton:hover,
+#newBilgiButton:hover, #editBilgiButton:hover, #deleteBilgiButton:hover,
+#newBelgeButton:hover, #editBelgeButton:hover, #deleteBelgeButton:hover,
+#handleGoToMainMenu:hover {
+    -fx-background-color: #5a6268;
+}
+
+/* FirmaDetayView specific styles */
+.firma-detay-view {
+    -fx-background-color: #f0f2f5;
+}
+
+/* TabPane specific styles for light mode */
+.tab-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #f5f5f5;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #f5f5f5;
+    -fx-text-fill: #333333;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #333333;
+}
+
+.tab-pane .tab-content {
+    -fx-background-color: #ffffff;
+}
+
+/* ScrollPane specific styles for light mode */
+.scroll-pane {
+    -fx-background-color: #f0f2f5;
+    -fx-control-inner-background: #f0f2f5;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: #f0f2f5;
+}
+
+.scroll-pane .scroll-bar:vertical .track-background,
+.scroll-pane .scroll-bar:horizontal .track-background {
+    -fx-background-color: #e0e0e0;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb,
+.scroll-pane .scroll-bar:horizontal .thumb {
+    -fx-background-color: #cccccc;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:hover,
+.scroll-pane .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #bbbbbb;
+}
+
+/* Alert Dialog styles */
+.alert {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+}
+
+.alert .header-panel {
+    -fx-background-color: #f5f5f5;
+}
+
+.alert .header-panel .label {
+    -fx-text-fill: #333333;
+}
+
+.alert .content.label {
+    -fx-text-fill: #333333;
+}
+
+.alert .button-bar {
+    -fx-background-color: #f5f5f5;
+}
+
+.alert .button {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+}
+
+.alert .button:hover {
+    -fx-background-color: #0056b3;
+}

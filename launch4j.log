@@ -1,0 +1,138 @@
+
+
+Version:	3.50
+CmdLine:	C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\deneme.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\HP\HP One Agent;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin;C:\Program Files\WiX Toolset v6.0\bin\;C:\Users\mcand\AppData\Local\Microsoft\WindowsApps;C:\Users\mcand\AppData\Roaming\npm;C:\Gradle\gradle-8.14.3\bin;C:\Users\mcand\AppData\Local\Programs\Kiro\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\Users\mcand\AppData\Local\Programs\Ollama;C:\Program Files (x86)\Java\jre1.8.0_461\bin
+JRE paths:	;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\HP\HP One Agent;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin;C:\Program Files\WiX Toolset v6.0\bin\;C:\Users\mcand\AppData\Local\Microsoft\WindowsApps;C:\Users\mcand\AppData\Roaming\npm;C:\Gradle\gradle-8.14.3\bin;C:\Users\mcand\AppData\Local\Programs\Kiro\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\Users\mcand\AppData\Local\Programs\Ollama;C:\Program Files (x86)\Java\jre1.8.0_461\bin
+Check launcher:	C:\Program Files (x86)\VMware\VMware Workstation\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\windows\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\HP\HP One Agent\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\WiX Toolset v6.0\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Microsoft\WindowsApps\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Roaming\npm\bin\javaw.exe (not found)
+Check launcher:	C:\Gradle\gradle-8.14.3\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Programs\Kiro\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Programs\Ollama\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Java\jre1.8.0_461\bin\javaw.exe (OK)
+Version string: 1.008.000_461 / 32-Bit (OK)
+Launcher:	C:\Program Files (x86)\Java\jre1.8.0_461\bin\javaw.exe
+Launcher args:	-jar "C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\deneme.exe"
+Args length:	81/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\deneme.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\HP\HP One Agent;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin;C:\Program Files\WiX Toolset v6.0\bin\;C:\Users\mcand\AppData\Local\Microsoft\WindowsApps;C:\Users\mcand\AppData\Roaming\npm;C:\Gradle\gradle-8.14.3\bin;C:\Users\mcand\AppData\Local\Programs\Kiro\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\Users\mcand\AppData\Local\Programs\Ollama;C:\Program Files (x86)\Java\jre1.8.0_461\bin
+JRE paths:	;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\HP\HP One Agent;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin;C:\Program Files\WiX Toolset v6.0\bin\;C:\Users\mcand\AppData\Local\Microsoft\WindowsApps;C:\Users\mcand\AppData\Roaming\npm;C:\Gradle\gradle-8.14.3\bin;C:\Users\mcand\AppData\Local\Programs\Kiro\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\Users\mcand\AppData\Local\Programs\Ollama;C:\Program Files (x86)\Java\jre1.8.0_461\bin
+Check launcher:	C:\Program Files (x86)\VMware\VMware Workstation\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\windows\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\HP\HP One Agent\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\WiX Toolset v6.0\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Microsoft\WindowsApps\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Roaming\npm\bin\javaw.exe (not found)
+Check launcher:	C:\Gradle\gradle-8.14.3\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Programs\Kiro\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Programs\Ollama\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Java\jre1.8.0_461\bin\javaw.exe (OK)
+Version string: 1.008.000_461 / 32-Bit (OK)
+Launcher:	C:\Program Files (x86)\Java\jre1.8.0_461\bin\javaw.exe
+Launcher args:	-jar "C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\deneme.exe"
+Args length:	81/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\deneme.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	1.017.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\HP\HP One Agent;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin;C:\Program Files\WiX Toolset v6.0\bin\;C:\Users\mcand\AppData\Local\Microsoft\WindowsApps;C:\Users\mcand\AppData\Roaming\npm;C:\Gradle\gradle-8.14.3\bin;C:\Users\mcand\AppData\Local\Programs\Kiro\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\Users\mcand\AppData\Local\Programs\Ollama;C:\Program Files (x86)\Java\jre1.8.0_461\bin
+JRE paths:	;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\HP\HP One Agent;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin;C:\Program Files\WiX Toolset v6.0\bin\;C:\Users\mcand\AppData\Local\Microsoft\WindowsApps;C:\Users\mcand\AppData\Roaming\npm;C:\Gradle\gradle-8.14.3\bin;C:\Users\mcand\AppData\Local\Programs\Kiro\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\Users\mcand\AppData\Local\Programs\Ollama;C:\Program Files (x86)\Java\jre1.8.0_461\bin
+Check launcher:	C:\Program Files (x86)\VMware\VMware Workstation\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\windows\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\HP\HP One Agent\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\apache-maven-3.9.11-bin\apache-maven-3.9.11\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\WiX Toolset v6.0\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Microsoft\WindowsApps\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Roaming\npm\bin\javaw.exe (not found)
+Check launcher:	C:\Gradle\gradle-8.14.3\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Programs\Kiro\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin\javaw.exe (not found)
+Check launcher:	C:\Users\mcand\AppData\Local\Programs\Ollama\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Java\jre1.8.0_461\bin\javaw.exe (OK)
+Version string: 1.008.000_461 / 32-Bit (Ignore)
+64-bit search:	SOFTWARE\JavaSoft\Java Runtime Environment...
+32-bit search:	SOFTWARE\JavaSoft\Java Runtime Environment...
+Check:		SOFTWARE\JavaSoft\Java Runtime Environment\1.8
+Version string: 1.008.000 / 32-Bit (Ignore)
+Ignore:		1.008.000
+Check:		SOFTWARE\JavaSoft\Java Runtime Environment\1.8.0_461
+Version string: 1.008.000_461 / 32-Bit (Ignore)
+Ignore:		1.008.000_461
+64-bit search:	SOFTWARE\JavaSoft\Java Development Kit...
+32-bit search:	SOFTWARE\JavaSoft\Java Development Kit...
+64-bit search:	SOFTWARE\JavaSoft\JRE...
+32-bit search:	SOFTWARE\JavaSoft\JRE...
+64-bit search:	SOFTWARE\JavaSoft\JDK...
+Check:		SOFTWARE\JavaSoft\JDK\24.0.1
+Version string: 1.024.000_001 / 64-Bit (OK)
+Check launcher:	C:\Program Files\Java\jdk-24\bin\javaw.exe (OK)
+Match:		1.024.000_001
+Runtime used:	1.024.000_001 (64-bit)
+Launcher:	C:\Program Files\Java\jdk-24\bin\javaw.exe
+Launcher args:	-jar "C:\Users\mcand\Desktop\çalýþýyor\proje-kok-dizini\firma-yonetim\deneme.exe"
+Args length:	81/32768 chars
+Exit code:	0

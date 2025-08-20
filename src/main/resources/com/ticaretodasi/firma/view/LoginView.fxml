@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" styleClass="login-container" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ticaretodasi.firma.view.LoginViewController">
+    <children>
+        <VBox alignment="CENTER" spacing="15.0" styleClass="login-card">
+            <padding>
+                <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+            </padding>
+            <children>
+                <ImageView fx:id="logoImageView" fitHeight="80.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+                <Label styleClass="login-header" text="Üye Modülü Giriş">
+                    <font>
+                        <Font name="Segoe UI Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Label fx:id="dateTimeLabel" styleClass="datetime-label">
+                    <font>
+                        <Font name="Segoe UI" size="14.0" />
+                    </font>
+                </Label>
+                <GridPane hgap="10" vgap="15" alignment="CENTER">
+                    <children>
+                        <Label text="Kullanıcı Adı:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                        <TextField fx:id="usernameField" promptText="Kullanıcı Adı" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                        <Label text="Şifre:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <PasswordField fx:id="passwordField" promptText="Şifre" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                    </children>
+                </GridPane>
+                <HBox spacing="10.0" alignment="CENTER">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                    <children>
+                        <Button fx:id="loginButton" onAction="#handleLogin" styleClass="login-button" text="Giriş Yap" />
+                        <Button fx:id="settingsButton" onAction="#handleSettings" styleClass="settings-button" text="Ayarlar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+        <Button fx:id="closeButton" onAction="#handleClose" styleClass="close-button" text="Kapat" />
+    </children>
+</VBox>

@@ -1,0 +1,558 @@
+---
+Dosya: `C:\Users\mcand\Desktop\çalışıyor\proje-kok-dizini\firma-yonetim\src\main\java\com\ticaretodasi\firma\MainApp.java`
+
+1  package com.ticaretodasi.firma;
+*   **Satır 1: `package com.ticaretodasi.firma;`**
+    *   **Açıklama**: Bu satır, bu Java dosyasının (yani `MainApp.java`'nın) hangi "paket" (package) içinde yer aldığını belirtir.
+    *   **Neden Var?**: Java'da kodları düzenlemek, isim çakışmalarını önlemek ve modülerliği sağlamak için paketler kullanılır. Tıpkı bilgisayarınızdaki klasörler gibi düşünebilirsiniz. `com.ticaretodasi.firma` hiyerarşik bir yapıyı temsil eder.
+    *   **Ne İşe Yarar?**: Bu sınıfın tam adresi `com.ticaretodasi.firma.MainApp` olur. Başka bir paketten bu sınıfa erişmek istediğinizde bu tam adı kullanmanız veya `import` etmeniz gerekir.
+    *   **Potansiyel Soru**: "Paket adları neden ters domain gibi yazılır?" - Bu, genellikle şirketlerin internet domain adlarını ters çevirerek (örneğin, `ticaretodasi.com` -> `com.ticaretodasi`) benzersiz paket adları oluşturma standardıdır.
+
+2  import com.ticaretodasi.firma.model.Belge;
+3  import com.ticaretodasi.firma.model.Bilgi;
+4  import com.ticaretodasi.firma.model.Egitim;
+5  import com.ticaretodasi.firma.model.Firma;
+6  import com.ticaretodasi.firma.model.User;
+7  import com.ticaretodasi.firma.view.*;
+8  import javafx.animation.FadeTransition;
+9  import javafx.application.Application;
+10 import javafx.fxml.FXMLLoader;
+11 import javafx.scene.Node;
+12 import javafx.scene.Scene;
+13 import javafx.scene.layout.AnchorPane;
+14 import javafx.scene.layout.StackPane;
+15 import javafx.stage.Modality;
+16 import javafx.stage.Stage;
+17 import javafx.util.Duration;
+18
+19 import java.io.IOException;
+20 import java.util.function.Supplier;
+*   **Satır 2-20: `import ...;`**
+    *   **Açıklama**: Bu satırlar, `MainApp` sınıfının başka Java sınıflarını veya kütüphanelerden (JavaFX, Java'nın standart kütüphanesi gibi) belirli sınıfları kullanacağını belirtir.
+    *   **Neden Var?**: Java'da bir sınıfı kullanabilmek için ya aynı pakette olmalı ya da `import` anahtar kelimesiyle o sınıfı "içeri aktarmalısınız". Bu, kodunuzu daha kısa ve okunabilir yapar, çünkü her seferinde sınıfın tam adını (paket adıyla birlikte) yazmak zorunda kalmazsınız.
+    *   **Ne İşe Yarar?**:
+        *   **Satır 2-6 (`com.ticaretodasi.firma.model.*`)**: Uygulamanın veri modellerini (Belge, Bilgi, Eğitim, Firma, User) temsil eden sınıfları içeri aktarır. Bu sınıflar, veritabanından gelen veya kullanıcıdan alınan bilgileri tutar.
+        *   **Satır 7 (`com.ticaretodasi.firma.view.*`)**: Uygulamanın kullanıcı arayüzü (UI) ekranlarının kontrolcülerini (Controller) içeren paketi içeri aktarır. `*` işareti, bu paketteki tüm sınıfların kullanılabileceği anlamına gelir.
+        *   **Satır 8-17 (`javafx.*`)**: JavaFX grafik kütüphanesinden temel UI bileşenlerini ve işlevlerini içeri aktarır:
+            *   `FadeTransition`: UI elemanlarının yavaşça görünür/görünmez olmasını sağlayan animasyon.
+            *   `Application`: Tüm JavaFX uygulamalarının miras alması gereken temel sınıf.
+            *   `FXMLLoader`: FXML dosyalarını (UI tasarımlarını) Java koduna yüklemek için kullanılır.
+            *   `Node`: JavaFX sahne grafiğindeki tüm görsel elemanların temel sınıfı.
+            *   `Scene`: Bir pencerenin (Stage) içeriğini barındıran konteyner.
+            *   `AnchorPane`, `StackPane`: UI elemanlarını düzenlemek için kullanılan düzenleyici (layout) paneller.
+            *   `Modality`: Diyalog pencerelerinin davranışını (ana pencereyi bloke edip etmeyeceğini) belirler.
+            *   `Stage`: Bir pencereyi temsil eder.
+            *   `Duration`: Animasyon sürelerini belirtmek için kullanılır.
+        *   **Satır 19 (`java.io.IOException`)**: Dosya okuma/yazma (I/O) işlemleri sırasında oluşabilecek hataları (istisnaları) yakalamak için kullanılır.
+        *   **Satır 20 (`java.util.function.Supplier`)**: Java 8 ile gelen fonksiyonel arayüzlerden biridir. Bir değer döndüren, ancak hiçbir parametre almayan bir fonksiyonu temsil eder. `showEditDialog` metodunda kullanılır.
+    *   **Potansiyel Soru**: "`import *` kullanmak iyi bir pratik midir?" - Küçük projelerde sorun olmasa da, büyük projelerde hangi sınıfların kullanıldığını anlamayı zorlaştırabilir ve isim çakışmalarına yol açabilir. Genellikle sadece ihtiyaç duyulan sınıfları import etmek daha iyi bir pratiktir.
+
+22 public class MainApp extends Application {
+*   **Satır 22: `public class MainApp extends Application {`**
+    *   **Açıklama**: `MainApp` adında bir sınıf tanımlar.
+    *   **`public`**: Bu sınıfın projenin herhangi bir yerinden erişilebilir olduğunu belirtir.
+    *   **`class`**: Bir sınıf tanımladığımızı gösterir. Sınıflar, nesnelerin şablonlarıdır.
+    *   **`extends Application`**: Bu, `MainApp` sınıfının JavaFX'in `Application` sınıfından miras aldığını (kalıtım) gösterir.
+        *   **Neden Miras Alır?**: JavaFX uygulamaları, `Application` sınıfından miras almak zorundadır. Bu, JavaFX yaşam döngüsü (başlatma, durdurma vb.) metotlarına (örneğin `start()` metodu) erişim sağlar ve uygulamanın bir JavaFX uygulaması olarak tanınmasını sağlar.
+    *   **Ne İşe Yarar?**: Bu sınıf, uygulamanın ana kontrol merkezidir. Pencere yönetimini, ekranlar arası geçişleri, tema ayarlarını ve genel uygulama akışını yönetir.
+    *   **Potansiyel Soru**: "Kalıtım (inheritance) nedir?" - Bir sınıfın başka bir sınıftan özelliklerini ve davranışlarını devralmasıdır. Bu, kod tekrarını azaltır ve hiyerarşik bir yapı oluşturur.
+
+24     private Stage primaryStage;
+25     private StackPane rootLayout;
+26     private User currentUser;
+27     private boolean isDarkMode = false;
+*   **Satır 24-27: Sınıf Değişkenleri (Üye Değişkenler / Alanlar)**
+    *   **Açıklama**: Bu satırlar, `MainApp` sınıfının içinde kullanılacak olan değişkenleri tanımlar. Bu değişkenler, `MainApp` nesnesinin "durumunu" (state) tutar.
+    *   **`private`**: Bu değişkenlere sadece `MainApp` sınıfının içinden erişilebileceğini belirtir. Dışarıdan doğrudan erişilemezler, bu da kapsülleme prensibine uyar.
+    *   **Satır 24: `private Stage primaryStage;`**
+        *   **`Stage`**: JavaFX'te bir pencereyi temsil eder. Bu, uygulamanın ana penceresidir.
+        *   **`primaryStage`**: Bu pencereye verilen isimdir.
+    *   **Satır 25: `private StackPane rootLayout;`**
+        *   **`StackPane`**: JavaFX'te bir düzenleyici (layout pane) türüdür. İçine eklenen elemanları üst üste yığar.
+        *   **`rootLayout`**: Uygulamanın farklı ekranlarının (görünümlerinin) yükleneceği ana düzenleyici paneldir.
+    *   **Satır 26: `private User currentUser;`**
+        *   **`User`**: `com.ticaretodasi.firma.model` paketinden içeri aktarılan `User` sınıfından bir nesne.
+        *   **`currentUser`**: Uygulamaya şu anda giriş yapmış olan kullanıcının bilgilerini tutar.
+    *   **Satır 27: `private boolean isDarkMode = false;`**
+        *   **`boolean`**: `true` (doğru) veya `false` (yanlış) değeri alabilen bir veri tipi.
+        *   **`isDarkMode`**: Uygulamanın şu anda koyu modda olup olmadığını belirten bir bayrak. Başlangıçta `false` (koyu modda değil) olarak ayarlanmıştır.
+    *   **Ne İşe Yarar?**: Bu değişkenler, uygulamanın genel durumunu ve ana UI bileşenlerini yönetmek için kullanılır.
+
+29     @Override
+30     public void start(Stage primaryStage) {
+*   **Satır 29-30: `start` Metodu Tanımı**
+    *   **`@Override`**: Bu etiket, bu metodun `Application` üst sınıfındaki `start` metodunu geçersiz kıldığını (kendi versiyonunu yazdığını) belirtir. Bu, bir hata durumunda (örneğin, üst sınıfta böyle bir metot yoksa) derleyiciye uyarı vermesini sağlar.
+    *   **`public`**: Bu metodun her yerden erişilebilir olduğunu belirtir. JavaFX yaşam döngüsü tarafından çağrılacağı için `public` olmalıdır.
+    *   **`void`**: Bu metodun herhangi bir değer döndürmediğini belirtir.
+    *   **`start(Stage primaryStage)`**: Metodun adı `start`'tır ve JavaFX tarafından otomatik olarak çağrılır. Parametre olarak bir `Stage` nesnesi alır. Bu `Stage`, JavaFX tarafından oluşturulan ve uygulamanın ana penceresini temsil eden nesnedir.
+    *   **Ne İşe Yarar?**: Bu metot, JavaFX uygulamasının başlatıldığı ve UI'ın kurulduğu ana yerdir. Uygulama çalıştığında ilk çağrılan metotlardan biridir (Launcher'daki `launch(args)` çağrısından sonra).
+
+31         this.primaryStage = primaryStage;
+*   **Satır 31: `this.primaryStage = primaryStage;`**
+    *   **Açıklama**: `start` metoduna parametre olarak gelen `primaryStage` nesnesini, sınıfın kendi `primaryStage` değişkenine atar.
+    *   **`this`**: Mevcut `MainApp` nesnesini ifade eder. `this.primaryStage` derken, sınıfın üye değişkeni olan `primaryStage`'den bahsedildiğini belirtir. Sadece `primaryStage = primaryStage;` yazsaydık, Java hangisinin sınıf değişkeni, hangisinin metot parametresi olduğunu karıştırabilirdi.
+    *   **Ne İşe Yarar?**: Bu atama sayesinde, `primaryStage` nesnesine `MainApp` sınıfının diğer metotlarından da erişilebilir hale gelir.
+
+32         this.primaryStage.setTitle("Üye Modülü");
+*   **Satır 32: `this.primaryStage.setTitle("Üye Modülü");`**
+    *   **Açıklama**: Uygulamanın ana penceresinin (Stage) başlık çubuğunda "Üye Modülü" yazmasını sağlar.
+    *   **Ne İşe Yarar?**: Kullanıcıya uygulamanın adını veya amacını gösterir.
+
+34         rootLayout = new StackPane();
+*   **Satır 34: `rootLayout = new StackPane();`**
+    *   **Açıklama**: Yeni bir `StackPane` nesnesi oluşturur ve bunu `rootLayout` sınıf değişkenine atar.
+    *   **Ne İşe Yarar?**: Bu `StackPane`, uygulamanın ana penceresinin içeriğini oluşturacak ve farklı ekranların (görünümlerinin) üst üste yerleştirileceği ana düzenleyici olacaktır.
+
+35         Scene scene = new Scene(rootLayout);
+*   **Satır 35: `Scene scene = new Scene(rootLayout);`**
+    *   **Açıklama**: Yeni bir `Scene` (Sahne) nesnesi oluşturur. Bu sahnenin ana içeriği olarak az önce oluşturduğumuz `rootLayout` (StackPane) belirlenir.
+    *   **Ne İşe Yarar?**: JavaFX'te bir `Stage` (pencere) doğrudan UI elemanlarını barındırmaz; bunun yerine bir `Scene` barındırır. `Scene` ise UI elemanlarını (düğmeler, metinler, düzenleyiciler vb.) barındırır. Bu satır, pencerenin göstereceği içeriği tanımlar.
+
+36         primaryStage.setScene(scene);
+*   **Satır 36: `primaryStage.setScene(scene);`**
+    *   **Açıklama**: Oluşturulan `scene` (sahne) nesnesini `primaryStage` (ana pencere) içine yerleştirir.
+    *   **Ne İşe Yarar?**: Bu işlemle birlikte, `primaryStage` artık `scene`'in içinde tanımlanan tüm UI elemanlarını (yani `rootLayout`'un içindeki her şeyi) gösterecektir.
+
+37         applyTheme();
+*   **Satır 37: `applyTheme();`**
+    *   **Açıklama**: `MainApp` sınıfının içinde tanımlanmış olan `applyTheme()` metodunu çağırır.
+    *   **Ne İşe Yarar?**: Bu metot, uygulamanın şu anki tema ayarına (`isDarkMode` değişkenine) göre uygun CSS stil dosyasını (açık veya koyu mod) yükleyerek UI'a uygular. Böylece uygulama açılır açılmaz doğru temayla görünür.
+
+39         this.primaryStage.setFullScreen(true);
+*   **Satır 39: `this.primaryStage.setFullScreen(true);`**
+    *   **Açıklama**: Uygulamanın ana penceresini tam ekran moduna ayarlar.
+    *   **Ne İşe Yarar?**: Uygulamanın tüm ekranı kaplamasını sağlar.
+
+40         primaryStage.show();
+*   **Satır 40: `primaryStage.show();`**
+    *   **Açıklama**: Ana pencereyi (Stage) ekranda görünür hale getirir. Bu satırdan önce pencere oluşturulmuş ve içeriği ayarlanmış olsa da, bu komut verilene kadar kullanıcıya gösterilmez.
+    *   **Ne İşe Yarar?**: Uygulamanın kullanıcı tarafından görülebilir olmasını sağlar.
+
+41         showLoginView();
+*   **Satır 41: `showLoginView();`**
+    *   **Açıklama**: `MainApp` sınıfının içinde tanımlanmış olan `showLoginView()` metodunu çağırır.
+    *   **Ne İşe Yarar?**: Uygulama başlatıldıktan ve ana pencere gösterildikten hemen sonra, kullanıcıya ilk olarak giriş ekranını (`LoginView.fxml`) yükler ve gösterir.
+
+42     } // start metodu sonu
+
+44     private <T> T showView(String fxmlFile) {
+*   **Satır 44: `private <T> T showView(String fxmlFile) {`**
+    *   **Açıklama**: Uygulamanın farklı ekranlarını (görünümlerini) yüklemek ve göstermek için kullanılan genel bir yardımcı metot.
+    *   **`private`**: Sadece `MainApp` sınıfı içinden çağrılabileceğini belirtir.
+    *   **`<T> T`**: Bu, metodun "generic" (jenerik) olduğunu gösterir. `T`, herhangi bir veri tipini temsil edebilir. Bu metot, yüklediği FXML dosyasının kontrolcüsünü döndürür ve bu kontrolcünün tipi `T` olabilir (örneğin, `LoginViewController`, `MainViewController` vb.).
+    *   **`showView`**: Metodun adı.
+    *   **`String fxmlFile`**: Yüklenecek FXML dosyasının yolunu (örneğin, "view/LoginView.fxml") parametre olarak alır.
+    *   **Ne İşe Yarar?**: Kod tekrarını önler. Her ekranı yüklemek için aynı kodu tekrar tekrar yazmak yerine, bu metot kullanılır. Ayrıca ekran geçiş animasyonlarını da yönetir.
+
+45         try {
+*   **Satır 45: `try {`**
+    *   **Açıklama**: Bu blok, içinde hata (istisna) oluşma potansiyeli olan kodları barındırır.
+    *   **Neden Var?**: FXML dosyası bulunamayabilir, bozuk olabilir veya yüklenirken başka bir I/O hatası oluşabilir. `try-catch` blokları, bu tür hataları programın çökmesini engellemek için yakalamak ve yönetmek için kullanılır.
+
+46             FXMLLoader loader = new FXMLLoader(MainApp.class.getResource(fxmlFile));
+*   **Satır 46: `FXMLLoader loader = new FXMLLoader(MainApp.class.getResource(fxmlFile));`**
+    *   **Açıklama**: Yeni bir `FXMLLoader` nesnesi oluşturur.
+    *   **`FXMLLoader`**: FXML dosyalarını okuyup, içindeki UI elemanlarını Java nesnelerine dönüştüren JavaFX sınıfıdır.
+    *   **`MainApp.class.getResource(fxmlFile)`**: Bu ifade, belirtilen `fxmlFile`'ın uygulamanın kaynakları (resources) içinde nerede olduğunu bulur. `getResource()` metodu, genellikle `src/main/resources` klasöründeki dosyalara erişmek için kullanılır.
+    *   **Ne İşe Yarar?**: Bu yükleyici, FXML dosyasını JavaFX sahne grafiğine dönüştürmek için kullanılacaktır.
+
+47             Node newView = loader.load();
+*   **Satır 47: `Node newView = loader.load();`**
+    *   **Açıklama**: `FXMLLoader`'ı kullanarak belirtilen FXML dosyasını yükler ve bu dosyadaki UI elemanlarını temsil eden bir `Node` (düğüm) nesnesi oluşturur.
+    *   **`Node`**: JavaFX'te tüm görsel elemanların (düğmeler, paneller, şekiller vb.) temel sınıfıdır.
+    *   **`newView`**: Yüklenen yeni ekranın (görünümün) kök elemanını temsil eder.
+    *   **Ne İşe Yarar?**: FXML dosyasında tasarlanan UI'ı bellekteki Java nesnelerine dönüştürür.
+
+49             if (!rootLayout.getChildren().isEmpty()) {
+*   **Satır 49: `if (!rootLayout.getChildren().isEmpty()) {`**
+    *   **Açıklama**: `rootLayout` (ana düzenleyici `StackPane`) içinde zaten başka bir UI elemanı (yani başka bir ekran) olup olmadığını kontrol eder.
+    *   **`!rootLayout.getChildren().isEmpty()`**: `rootLayout`'un çocuk elemanları listesi boş değilse (yani içinde bir şeyler varsa) anlamına gelir.
+    *   **Ne İşe Yarar?**: Bu kontrol, uygulamanın ilk ekranı mı yüklüyor (o zaman `rootLayout` boş olur) yoksa mevcut bir ekranın yerine yeni bir ekran mı yüklüyor (o zaman `rootLayout` dolu olur) olduğunu anlamak için yapılır. Farklı durumlar için farklı animasyon ve kaldırma mantığı uygulanır.
+
+50                 Node oldView = rootLayout.getChildren().get(0);
+*   **Satır 50: `Node oldView = rootLayout.getChildren().get(0);`**
+    *   **Açıklama**: Eğer `rootLayout` içinde zaten bir ekran varsa (önceki `if` koşulu doğruysa), `rootLayout`'un ilk çocuğunu (yani şu anda gösterilen eski ekranı) `oldView` değişkenine atar.
+    *   **Ne İşe Yarar?**: Eski ekranı referans alarak onu kaldırabilir veya üzerinde animasyon yapabiliriz.
+
+51                 FadeTransition fadeOut = new FadeTransition(Duration.millis(250), oldView);
+*   **Satır 51: `FadeTransition fadeOut = new FadeTransition(Duration.millis(250), oldView);`**
+    *   **Açıklama**: Eski ekranın yavaşça kaybolmasını sağlayacak bir `FadeTransition` (solma animasyonu) nesnesi oluşturur.
+    *   **`FadeTransition`**: Bir `Node`'un opaklığını (görünürlüğünü) zamanla değiştiren bir animasyon sınıfı.
+    *   **`Duration.millis(250)`**: Animasyonun 250 milisaniye (çeyrek saniye) süreceğini belirtir.
+    *   **`oldView`**: Animasyonun uygulanacağı eski ekran.
+    *   **Ne İşe Yarar?**: Ekran geçişlerine görsel bir akıcılık ve estetik katar.
+
+52                 fadeOut.setFromValue(1.0);
+53                 fadeOut.setToValue(0.0);
+*   **Satır 52-53: `fadeOut` Animasyon Ayarları**
+    *   **`fadeOut.setFromValue(1.0);`**: Animasyonun başlangıcında `oldView`'in opaklığının tam görünür (%100) olacağını belirtir.
+    *   **`fadeOut.setToValue(0.0);`**: Animasyonun sonunda `oldView`'in opaklığının tamamen görünmez (%0) olacağını belirtir.
+    *   **Ne İşe Yarar?**: Eski ekranın yavaşça kaybolmasını sağlar.
+
+54                 fadeOut.setOnFinished(event -> {
+*   **Satır 54: `fadeOut.setOnFinished(event -> {`**
+    *   **Açıklama**: `fadeOut` animasyonu tamamlandığında (yani eski ekran tamamen kaybolduğunda) çalışacak kodu tanımlar.
+    *   **`event -> { ... }`**: Bu bir **lambda ifadesidir**. Java 8 ile gelen bu özellik, kısa ve anonim fonksiyonlar yazmayı sağlar. Burada, animasyon bittiğinde çalışacak bir olay işleyici (event handler) tanımlanır.
+    *   **Ne İşe Yarar?**: Animasyon bittikten sonra yapılması gereken işlemleri (eski ekranı kaldırma, yeni ekranı ekleme ve yeni ekranı gösterme animasyonunu başlatma) senkronize bir şekilde yürütür.
+
+55                     rootLayout.getChildren().remove(oldView);
+*   **Satır 55: `rootLayout.getChildren().remove(oldView);`**
+    *   **Açıklama**: `fadeOut` animasyonu bittikten sonra, `rootLayout`'tan (ana düzenleyici `StackPane`) eski ekranı (`oldView`) kaldırır.
+    *   **Ne İşe Yarar?**: Eski ekranın bellekten ve UI hiyerarşisinden temizlenmesini sağlar.
+
+56                     newView.setOpacity(0.0);
+*   **Satır 56: `newView.setOpacity(0.0);`**
+    *   **Açıklama**: Yeni ekranın (`newView`) başlangıç opaklığını %0 (tamamen görünmez) olarak ayarlar.
+    *   **Ne İşe Yarar?**: Yeni ekranın aniden belirmesini engeller ve bir sonraki `fadeIn` animasyonunun düzgün başlamasını sağlar.
+
+57                     rootLayout.getChildren().add(newView);
+*   **Satır 57: `rootLayout.getChildren().add(newView);`**
+    *   **Açıklama**: Yeni ekranı (`newView`) `rootLayout`'a (ana düzenleyici `StackPane`) ekler.
+    *   **Ne İşe Yarar?**: Yeni ekranın UI hiyerarşisine dahil olmasını sağlar.
+
+58                     FadeTransition fadeIn = new FadeTransition(Duration.millis(250), newView);
+59                     fadeIn.setFromValue(0.0);
+60                     fadeIn.setToValue(1.0);
+61                     fadeIn.play();
+*   **Satır 58-61: `fadeIn` Animasyonu**
+    *   **Açıklama**: Yeni ekranın yavaşça görünür olmasını sağlayacak bir `FadeTransition` (solma animasyonu) oluşturur ve başlatır.
+    *   **`fadeIn.setFromValue(0.0);`**: Animasyonun başlangıcında `newView`'in opaklığının %0 olacağını belirtir.
+    *   **`fadeIn.setToValue(1.0);`**: Animasyonun sonunda `newView`'in opaklığının tam görünür (%100) olacağını belirtir.
+    *   **`fadeIn.play();`**: Animasyonu başlatır.
+    *   **Ne İşe Yarar?**: Yeni ekranın yumuşak bir geçişle ekranda belmesini sağlar.
+
+62                 }); // fadeOut.setOnFinished lambda ifadesi sonu
+63                 fadeOut.play();
+*   **Satır 63: `fadeOut.play();`**
+    *   **Açıklama**: Eski ekranın kaybolma animasyonunu başlatır.
+    *   **Ne İşe Yarar?**: Ekran geçiş sürecini başlatır.
+
+65             } else { // rootLayout boşsa (ilk ekran yüklemesi)
+66                 newView.setOpacity(0.0);
+67                 rootLayout.getChildren().add(newView);
+68                 FadeTransition fadeIn = new FadeTransition(Duration.millis(250), newView);
+69                 fadeIn.setFromValue(0.0);
+70                 fadeIn.setToValue(1.0);
+71                 fadeIn.play();
+72             }
+*   **Satır 65-72: İlk Ekran Yüklemesi Durumu**
+    *   **Açıklama**: Eğer `rootLayout` boşsa (yani bu, uygulamanın ilk ekranının yüklendiği durumsa), eski ekranı kaldırmaya gerek yoktur. Sadece yeni ekranı ekler ve görünme animasyonunu başlatır.
+    *   **Ne İşe Yarar?**: Uygulama ilk başladığında da ekranın yumuşak bir şekilde belirmesini sağlar.
+
+73             return loader.getController();
+*   **Satır 73: `return loader.getController();`**
+    *   **Açıklama**: Yüklenen FXML dosyasının ilişkili olduğu "kontrolcü" (controller) nesnesini döndürür.
+    *   **`loader.getController()`**: `FXMLLoader`'ın, yüklediği FXML dosyasında belirtilen kontrolcü sınıfının bir örneğini döndüren metodudur.
+    *   **Ne İşe Yarar?**: `MainApp`, yüklediği ekranın kontrolcüsüne erişerek ona veri gönderebilir veya `MainApp`'in kendisini (referansını) atayabilir, böylece kontrolcü `MainApp` üzerinden diğer ekranları açabilir veya uygulama durumunu değiştirebilir.
+
+74         } catch (IOException e) {
+75             e.printStackTrace();
+76             return null;
+77         }
+*   **Satır 74-77: `catch` Bloğu**
+    *   **Açıklama**: `try` bloğu içinde bir `IOException` (Giriş/Çıkış Hatası) oluşursa, bu blok çalışır.
+    *   **`e.printStackTrace();`**: Hatanın detaylarını (nerede ve neden oluştuğunu) konsola yazdırır. Bu, hata ayıklama (debugging) için çok önemlidir.
+    *   **`return null;`**: Bir hata oluştuğu için metot `null` (boş) değer döndürür. Bu, çağıran metodun (örneğin `showLoginView()`) ekranın yüklenemediğini anlamasını sağlar.
+    *   **Ne İşe Yarar?**: Uygulamanın beklenmedik bir hata durumunda çökmesini engeller ve hatanın izini sürmeye yardımcı olur.
+
+78     } // showView metodu sonu
+
+80     public boolean isDarkMode() {
+81         return isDarkMode;
+82     }
+*   **Satır 80-82: `isDarkMode` Getter Metodu**
+    *   **Açıklama**: `isDarkMode` sınıf değişkeninin mevcut değerini döndüren bir **getter** metodudur.
+    *   **`public`**: Dışarıdan erişilebilir.
+    *   **`boolean`**: Metodun `boolean` (true/false) bir değer döndürdüğünü belirtir.
+    *   **Ne İşe Yarar?**: Uygulamanın şu anki tema modunu (koyu mu, açık mı) öğrenmek isteyen diğer sınıfların bu bilgiye güvenli bir şekilde erişmesini sağlar.
+
+84     public void setDarkMode(boolean isDarkMode) {
+85         this.isDarkMode = isDarkMode;
+86         applyTheme();
+87     }
+*   **Satır 84-87: `setDarkMode` Setter Metodu**
+    *   **Açıklama**: `isDarkMode` sınıf değişkeninin değerini ayarlayan bir **setter** metodudur.
+    *   **`public`**: Dışarıdan erişilebilir.
+    *   **`void`**: Metodun bir değer döndürmediğini belirtir.
+    *   **`boolean isDarkMode`**: Yeni tema modunu parametre olarak alır.
+    *   **`this.isDarkMode = isDarkMode;`**: Sınıfın `isDarkMode` değişkenini, parametre olarak gelen yeni değerle günceller.
+    *   **`applyTheme();`**: Tema ayarı değiştirildikten hemen sonra `applyTheme()` metodunu çağırarak yeni temanın UI'a uygulanmasını sağlar.
+    *   **Ne İşe Yarar?**: Uygulamanın tema modunu güvenli ve kontrollü bir şekilde değiştirmeyi sağlar. Değişiklik yapıldığında UI'ın otomatik olarak güncellenmesini tetikler.
+
+89     private void applyTheme() {
+90         if (primaryStage.getScene() != null) {
+91             primaryStage.getScene().getStylesheets().clear();
+92             if (isDarkMode) {
+93                 primaryStage.getScene().getStylesheets().add(getClass().getResource("/dark-mode.css").toExternalForm());
+94             } else {
+95                 primaryStage.getScene().getStylesheets().add(getClass().getResource("/light-mode.css").toExternalForm());
+96             }
+97         }
+98     }
+*   **Satır 89-98: `applyTheme` Metodu**
+    *   **Açıklama**: Uygulamanın temasını (açık veya koyu) uygulayan metot.
+    *   **`private`**: Sadece `MainApp` sınıfı içinden çağrılabileceğini belirtir.
+    *   **`if (primaryStage.getScene() != null)`**: Ana pencerenin bir sahnesi olup olmadığını kontrol eder. Bu kontrol, uygulamanın henüz tam olarak başlatılmadığı durumlarda (örneğin `start` metodunun başında `applyTheme()` çağrıldığında) `NullPointerException` hatası almayı engeller.
+    *   **`primaryStage.getScene().getStylesheets().clear();`**: Mevcut tüm stil dosyalarını (CSS) temizler. Bu, temayı değiştirirken eski stil kurallarının kalmamasını sağlar.
+    *   **`if (isDarkMode) { ... } else { ... }`**: `isDarkMode` değişkeninin değerine göre:
+        *   Eğer `true` ise, `dark-mode.css` dosyasını yükler.
+        *   Eğer `false` ise, `light-mode.css` dosyasını yükler.
+    *   **`getClass().getResource("/dark-mode.css").toExternalForm()`**: CSS dosyasının uygulamanın kaynakları içindeki yolunu bulur ve bir URL formatına dönüştürür. Bu CSS dosyaları genellikle `src/main/resources` klasöründe bulunur.
+    *   **`primaryStage.getScene().getStylesheets().add(...)`**: Bulunan CSS dosyasını sahnenin stil sayfaları listesine ekler.
+    *   **Ne İşe Yarar?**: Uygulamanın görsel stilini dinamik olarak değiştirmeyi sağlar.
+
+100     public Stage getPrimaryStage() {
+101         return primaryStage;
+102     }
+*   **Satır 100-102: `getPrimaryStage` Getter Metodu**
+    *   **Açıklama**: `primaryStage` sınıf değişkenini döndüren bir getter metodudur.
+    *   **Ne İşe Yarar?**: Diğer sınıfların (özellikle kontrolcülerin) ana pencereye erişmesini sağlar. Örneğin, bir diyalog penceresi açarken ana pencereyi "sahip" (owner) olarak belirlemek için kullanılabilir.
+
+104     public User getCurrentUser() {
+105         return currentUser;
+106     }
+*   **Satır 104-106: `getCurrentUser` Getter Metodu**
+    *   **Açıklama**: `currentUser` sınıf değişkenini döndüren bir getter metodudur.
+    *   **Ne İşe Yarar?**: Uygulamaya giriş yapmış olan kullanıcının bilgilerine erişimi sağlar.
+
+108     public void setCurrentUser(User currentUser) {
+109         this.currentUser = currentUser;
+110     }
+*   **Satır 108-110: `setCurrentUser` Setter Metodu**
+    *   **Açıklama**: `currentUser` sınıf değişkeninin değerini ayarlayan bir setter metodudur.
+    *   **Ne İşe Yarar?**: Kullanıcı giriş yaptığında veya kullanıcı bilgileri güncellendiğinde, `MainApp`'in `currentUser` değişkenini ayarlamak için kullanılır.
+
+112     public void showLoginView() {
+113         LoginViewController controller = showView("view/LoginView.fxml");
+114         if (controller != null) {
+115             controller.setMainApp(this);
+116         }
+117     }
+*   **Satır 112-117: `showLoginView` Metodu**
+    *   **Açıklama**: Giriş ekranını (`LoginView.fxml`) yükler ve gösterir.
+    *   **`LoginViewController controller = showView("view/LoginView.fxml");`**: `showView` yardımcı metodunu çağırarak `LoginView.fxml` dosyasını yükler ve bu ekranın kontrolcüsü olan `LoginViewController` nesnesini alır.
+    *   **`if (controller != null)`**: Eğer `showView` metodu bir hata nedeniyle `null` döndürmediyse (yani ekran başarıyla yüklendiyse) devam eder.
+    *   **`controller.setMainApp(this);`**: Yüklenen `LoginViewController`'a, `MainApp` nesnesinin kendisini (yani `this`) referans olarak atar.
+    *   **Ne İşe Yarar?**: Bu, `LoginViewController`'ın `MainApp`'teki diğer metotları (örneğin, giriş başarılı olursa `showWelcomeView()` veya `showFirmaOverview()` gibi) çağırabilmesini sağlar. Bu, kontrolcüler ve ana uygulama arasındaki iletişimi kurar.
+
+119     public void showWelcomeView() {
+120         WelcomeViewController controller = showView("view/WelcomeView.fxml");
+121         if (controller != null) {
+122             controller.setMainApp(this);
+123         }
+124     }
+*   **Satır 119-124: `showWelcomeView` Metodu**
+    *   **Açıklama**: Hoş Geldiniz ekranını (`WelcomeView.fxml`) yükler ve gösterir. Mantığı `showLoginView` ile aynıdır.
+
+126     public void showFirmaOverview(java.util.List<Firma> firmaList) {
+127         MainViewController controller = showView("view/MainView.fxml");
+128         if (controller != null) {
+129             controller.setMainApp(this);
+130             if (firmaList != null) {
+131                 controller.setFirmaData(firmaList);
+132             }
+133         }
+134     }
+*   **Satır 126-134: `showFirmaOverview` Metodu (Parametreli)**
+    *   **Açıklama**: Ana Firma Genel Bakış ekranını (`MainView.fxml`) yükler ve gösterir. Bu versiyon, görüntülenecek bir `Firma` listesi alabilir.
+    *   **`java.util.List<Firma> firmaList`**: Görüntülenecek `Firma` nesnelerinin bir listesini parametre olarak alır.
+    *   **`controller.setFirmaData(firmaList);`**: Eğer `firmaList` boş değilse (`null` değilse), bu listeyi `MainViewController`'a gönderir.
+    *   **Ne İşe Yarar?**: Ana ekranda firmaların listelenmesini sağlar. Liste parametresi sayesinde, farklı durumlarda (örneğin, tüm firmalar veya filtrelenmiş firmalar) aynı ekranı kullanabiliriz.
+
+136     public void showFirmaOverview() {
+137         showFirmaOverview(null);
+138     }
+*   **Satır 136-138: `showFirmaOverview` Metodu (Parametresiz)**
+    *   **Açıklama**: `showFirmaOverview` metodunun parametresiz (overload) versiyonu.
+    *   **`showFirmaOverview(null);`**: Parametreli versiyonu `null` bir `firmaList` ile çağırır.
+    *   **Ne İşe Yarar?**: Eğer çağrılırken belirli bir firma listesi belirtilmiyorsa, varsayılan olarak boş bir liste veya kontrolcünün kendi içinde veri çekmesini sağlayacak şekilde kullanılır.
+
+140     public void showFirmaDetayView(Firma firma) {
+141         FirmaDetayViewController controller = showView("view/FirmaDetayView.fxml");
+142         if (controller != null) {
+143             controller.setFirma(firma);
+144             controller.setMainApp(this);
+145         }
+146     }
+*   **Satır 140-146: `showFirmaDetayView` Metodu**
+    *   **Açıklama**: Belirli bir `Firma` nesnesinin detaylarını gösteren ekranı (`FirmaDetayView.fxml`) yükler ve gösterir. `FirmaDetayViewController`'a detayları gösterilecek `firma` nesnesini gönderir.
+    *   **Ne İşe Yarar?**: Kullanıcının seçtiği bir firmanın tüm bilgilerini ayrı bir ekranda görüntülemesini sağlar.
+
+148     public boolean showFirmaEditDialog(Firma firma) {
+149         return showEditDialog("view/FirmaEditDialog.fxml", "Firma Düzenle", firma, (controller, stage) -> {
+150             FirmaEditDialogController firmaController = (FirmaEditDialogController) controller;
+151             firmaController.setDialogStage(stage);
+152             firmaController.setFirma(firma);
+153             firmaController.setMainApp(this);
+154             return firmaController::isKaydetClicked;
+155         });
+156     }
+*   **Satır 148-156: `showFirmaEditDialog` Metodu**
+    *   **Açıklama**: Firma düzenleme/ekleme diyalog penceresini (`FirmaEditDialog.fxml`) gösterir.
+    *   **`public boolean`**: Metodun `boolean` bir değer döndürdüğünü belirtir. Bu değer, diyalog penceresinde "Kaydet" veya "Tamam" gibi bir butona basılıp basılmadığını (yani bir işlem yapılıp yapılmadığını) gösterir.
+    *   **`return showEditDialog(...)`**: Tüm diyalog pencerelerini açmak için kullanılan genel `showEditDialog` yardımcı metodunu çağırır.
+    *   **Parametreler**:
+        *   `"view/FirmaEditDialog.fxml"`: Diyalog penceresinin FXML dosyası.
+        *   `"Firma Düzenle"`: Diyalog penceresinin başlığı.
+        *   `firma`: Düzenlenecek `Firma` nesnesi.
+        *   **`(controller, stage) -> { ... }`**: Bu, `DialogControllerInitializer` fonksiyonel arayüzünün bir lambda ifadesi implementasyonudur. Bu lambda, diyalog penceresi yüklendiğinde kontrolcünün nasıl ayarlanacağını tanımlar:
+            *   **`FirmaEditDialogController firmaController = (FirmaEditDialogController) controller;`**: Genel `controller` nesnesini `FirmaEditDialogController` tipine dönüştürür (cast eder).
+            *   **`firmaController.setDialogStage(stage);`**: Kontrolcüye, diyalog penceresinin `Stage`'ini (penceresini) atar. Bu, kontrolcünün diyalog penceresini kapatabilmesi için gereklidir.
+            *   **`firmaController.setFirma(firma);`**: Kontrolcüye, düzenlenecek `firma` nesnesini gönderir.
+            *   **`firmaController.setMainApp(this);`**: Kontrolcüye `MainApp` referansını verir.
+            *   **`return firmaController::isKaydetClicked;`**: Bu, bir **metot referansıdır**. `FirmaEditDialogController` sınıfındaki `isKaydetClicked()` metodunu döndüren bir `Supplier<Boolean>` nesnesi oluşturur. Bu, diyalog kapandıktan sonra `showEditDialog` metodunun, kullanıcının "Kaydet" butonuna basıp basmadığını kontrol etmesini sağlar.
+    *   **Ne İşe Yarar?**: Kullanıcının mevcut bir firmayı düzenlemesini veya yeni bir firma eklemesini sağlayan modüler bir diyalog penceresi açar.
+
+158     public boolean showEgitimEditDialog(Egitim egitim) {
+159         return showEditDialog("view/EgitimEditDialog.fxml", "Eğitim Düzenle", egitim, (controller, stage) -> {
+160             EgitimEditDialogController egitimController = (EgitimEditDialogController) controller;
+161             egitimController.setDialogStage(stage);
+162             egitimController.setEgitim(egitim);
+163             return egitimController::isKaydetClicked;
+164         });
+165     }
+
+167     public boolean showBilgiEditDialog(Bilgi bilgi) {
+168         return showEditDialog("view/BilgiEditDialog.fxml", "Bilgi Düzenle", bilgi, (controller, stage) -> {
+169             BilgiEditDialogController bilgiController = (BilgiEditDialogController) controller;
+170             bilgiController.setDialogStage(stage);
+171             bilgiController.setBilgi(bilgi);
+172             return bilgiController::isKaydetClicked;
+173         });
+174     }
+
+176     public boolean showBelgeEditDialog(Belge belge) {
+177         return showEditDialog("view/BelgeEditDialog.fxml", "Belge Düzenle", belge, (controller, stage) -> {
+178             BelgeEditDialogController belgeController = (BelgeEditDialogController) controller;
+179             belgeController.setDialogStage(stage);
+180             belgeController.setBelge(belge);
+181             return belgeController::isKaydetClicked;
+182         });
+183     }
+*   **Satır 158-183: Diğer Düzenleme Diyalog Metotları**
+    *   **Açıklama**: `showFirmaEditDialog` ile aynı mantıkla çalışır, ancak farklı veri tipleri (`Egitim`, `Bilgi`, `Belge`) ve FXML dosyaları için düzenleme diyaloglarını gösterir. Her biri kendi kontrolcüsünü ve veri tipini kullanır.
+    *   **Ne İşe Yarar?**: Uygulamanın farklı veri modelleri için tutarlı bir düzenleme/ekleme diyalog arayüzü sağlar.
+
+185     public void showUserManagementView() {
+186         UserManagementViewController controller = showView("view/UserManagementView.fxml");
+187         if (controller != null) {
+188             controller.setMainApp(this);
+189         }
+190     }
+*   **Satır 185-190: `showUserManagementView` Metodu**
+    *   **Açıklama**: Kullanıcı Yönetimi ekranını (`UserManagementView.fxml`) yükler ve gösterir. Mantığı `showLoginView` ile aynıdır.
+
+192     public boolean showUserEditDialog(User user) {
+193         return showEditDialog("view/UserEditDialog.fxml", "Kullanıcı Düzenle", user, (controller, stage) -> {
+194             UserEditDialogController userController = (UserEditDialogController) controller;
+195             userController.setDialogStage(stage);
+196             userController.setUser(user);
+197             return userController::isOkClicked;
+198         });
+199     }
+*   **Satır 192-199: `showUserEditDialog` Metodu**
+    *   **Açıklama**: Kullanıcı düzenleme diyalog penceresini (`UserEditDialog.fxml`) gösterir. Mantığı diğer düzenleme diyalogları ile aynıdır, ancak `User` nesnesi ve `isOkClicked` metodu kullanılır.
+
+201     public void showSettingsView() {
+202         SettingsViewController controller = showView("view/SettingsView.fxml");
+203         if (controller != null) {
+204             controller.setMainApp(this);
+205         }
+206     }
+*   **Satır 201-206: `showSettingsView` Metodu**
+    *   **Açıklama**: Ayarlar ekranını (`SettingsView.fxml`) yükler ve gösterir. Mantığı `showLoginView` ile aynıdır.
+
+208     private <T> boolean showEditDialog(String fxmlFile, String title, T object, DialogControllerInitializer<T> initializer) {
+209         try {
+210             FXMLLoader loader = new FXMLLoader(MainApp.class.getResource(fxmlFile));
+211             AnchorPane page = loader.load();
+212
+213             Stage dialogStage = new Stage();
+214             dialogStage.setTitle(title);
+215             dialogStage.initModality(Modality.WINDOW_MODAL);
+216             dialogStage.initOwner(primaryStage);
+217             Scene scene = new Scene(page);
+218             dialogStage.setScene(scene);
+219
+220             Object controller = loader.getController();
+221             Supplier<Boolean> kaydetClickedSupplier = initializer.initialize(controller, dialogStage);
+222
+223             dialogStage.showAndWait();
+224
+225             return kaydetClickedSupplier.get();
+226         } catch (IOException e) {
+227             e.printStackTrace();
+228             return false;
+229         }
+230     }
+*   **Satır 208-230: `showEditDialog` Metodu (Genel Diyalog Gösterici)**
+    *   **Açıklama**: Tüm düzenleme/ekleme diyalog pencerelerini açmak için kullanılan genel bir yardımcı metottur. Bu metodun detaylı açıklaması daha önce yapılmıştı, ancak tekrar üzerinden geçelim:
+    *   **`private <T> boolean`**: `private` olduğu için sadece bu sınıf içinden çağrılabilir. Jenerik (`<T>`) ve `boolean` bir değer döndürür (diyalogda bir işlem yapılıp yapılmadığını belirtir).
+    *   **Parametreler**:
+        *   `String fxmlFile`: Diyalog penceresinin FXML dosyası.
+        *   `String title`: Diyalog penceresinin başlığı.
+        *   `T object`: Diyalog penceresinde düzenlenecek veya gösterilecek veri nesnesi (Firma, Eğitim, User vb.).
+        *   `DialogControllerInitializer<T> initializer`: Diyalog penceresinin kontrolcüsünü ayarlamak için kullanılan özel bir fonksiyonel arayüz.
+    *   **`FXMLLoader loader = new FXMLLoader(...)`**: FXML dosyasını yükler.
+    *   **`AnchorPane page = loader.load();`**: Yüklenen FXML içeriğini bir `AnchorPane` olarak alır. (FXML dosyasının kök elemanı `AnchorPane` olmalı).
+    *   **`Stage dialogStage = new Stage();`**: Yeni bir pencere (`Stage`) oluşturur, bu diyalog penceresi olacaktır.
+    *   **`dialogStage.setTitle(title);`**: Diyalog penceresinin başlığını ayarlar.
+    *   **`dialogStage.initModality(Modality.WINDOW_MODAL);`**: Diyalog penceresinin "modal" olmasını sağlar. `WINDOW_MODAL` demek, bu diyalog açıkken ana pencerenin (sahip pencerenin) etkileşime kapalı olacağı anlamına gelir. Kullanıcı bu diyalog penceresini kapatmadan ana pencereyle etkileşime geçemez.
+    *   **`dialogStage.initOwner(primaryStage);`**: Diyalog penceresinin "sahibini" (`primaryStage`) belirler. Bu, diyalog penceresinin ana pencereye bağlı olmasını sağlar (örneğin, ana pencere küçültüldüğünde diyalog da küçülür).
+    *   **`Scene scene = new Scene(page); dialogStage.setScene(scene);`**: Diyalog penceresi için bir sahne oluşturur ve bu sahneyi diyalog penceresine atar.
+    *   **`Object controller = loader.getController();`**: Yüklenen FXML'in kontrolcüsünü alır.
+    *   **`Supplier<Boolean> kaydetClickedSupplier = initializer.initialize(controller, dialogStage);`**: `initializer` fonksiyonel arayüzünü çağırır. Bu, diyalog kontrolcüsünü ayarlar ve diyalogda bir işlem yapılıp yapılmadığını (örneğin "Kaydet" butonuna basılıp basılmadığını) kontrol eden bir `Supplier<Boolean>` döndürür.
+    *   **`dialogStage.showAndWait();`**: Diyalog penceresini gösterir ve bu pencere kapanana kadar programın bu noktada beklemesini sağlar. Kullanıcı diyalogla etkileşimi bitirip kapatana kadar bir sonraki satıra geçilmez.
+    *   **`return kaydetClickedSupplier.get();`**: Diyalog kapandıktan sonra, `Supplier`'dan gelen değeri döndürür. Bu değer, diyalogda bir "Kaydet" veya "Tamam" işlemi yapılıp yapılmadığını belirtir.
+    *   **`catch (IOException e)`**: Hata durumunda konsola yazdırır ve `false` döndürür.
+    *   **Ne İşe Yarar?**: Uygulamadaki tüm benzer diyalog pencerelerinin açılma mantığını tek bir yerde toplar, kod tekrarını önler ve tutarlı bir davranış sağlar.
+
+232     @FunctionalInterface
+233     interface DialogControllerInitializer<T> {
+234         Supplier<Boolean> initialize(Object controller, Stage stage);
+235     }
+*   **Satır 232-235: `DialogControllerInitializer` Fonksiyonel Arayüzü**
+    *   **Açıklama**: Bu, Java 8 ile gelen bir **fonksiyonel arayüz** tanımıdır.
+    *   **`@FunctionalInterface`**: Bu etiket, bu arayüzün sadece bir soyut metot içerdiğini belirtir. Bu tür arayüzler, lambda ifadeleri veya metot referansları ile kullanılabilir.
+    *   **`interface DialogControllerInitializer<T>`**: `DialogControllerInitializer` adında jenerik bir arayüz tanımlar.
+    *   **`Supplier<Boolean> initialize(Object controller, Stage stage);`**: Bu arayüzün tek soyut metodudur.
+        *   `Object controller`: Diyalog penceresinin kontrolcüsü.
+        *   `Stage stage`: Diyalog penceresinin kendisi.
+        *   `Supplier<Boolean>`: Bu metot, `true` veya `false` döndüren bir `Supplier` nesnesi döndürmelidir. Bu `Supplier`, diyalog kapandıktan sonra diyalogda bir işlem yapılıp yapılmadığını kontrol etmek için kullanılır.
+    *   **Ne İşe Yarar?**: `showEditDialog` metoduna, diyalog penceresinin kontrolcüsünü nasıl başlatacağını ve diyalog sonucunu nasıl alacağını esnek bir şekilde bildirmek için kullanılır. Lambda ifadeleri sayesinde, her diyalog tipi için ayrı bir sınıf yazmak yerine, doğrudan metot çağrısı içinde küçük bir kod bloğu ile bu başlatma işlemini tanımlayabiliriz.
+
+237     public void showFirmaEkleView() {
+238         System.out.println("MainApp: showFirmaEkleView called.");
+239         FirmaEkleViewController controller = showView("view/FirmaEkleView.fxml");
+240         if (controller != null) {
+241             System.out.println("MainApp: FirmaEkleViewController loaded successfully.");
+242             controller.setMainApp(this);
+243         } else {
+244             System.out.println("MainApp: Failed to load FirmaEkleViewController.");
+245         }
+246     }
+*   **Satır 237-246: `showFirmaEkleView` Metodu**
+    *   **Açıklama**: Firma Ekle ekranını (`FirmaEkleView.fxml`) yükler ve gösterir.
+    *   **`System.out.println(...)`**: Konsola mesajlar yazdırır. Bu mesajlar genellikle geliştirme ve hata ayıklama sırasında kodun hangi aşamada olduğunu anlamak için kullanılır. Üretim ortamında bu tür mesajlar genellikle kaldırılır veya loglama sistemlerine yönlendirilir.
+    *   **Ne İşe Yarar?**: Yeni firma ekleme ekranını açar. Konsol çıktıları, bu metodun çağrılıp çağrılmadığını ve ekranın başarılı bir şekilde yüklenip yüklenmediğini takip etmeye yardımcı olur.
+
+248     public void showFirmaBulView() {
+249         FirmaBulViewController controller = showView("view/FirmaBulView.fxml");
+250         if (controller != null) {
+251             controller.setMainApp(this);
+252         }
+253     }
+*   **Satır 248-253: `showFirmaBulView` Metodu**
+    *   **Açıklama**: Firma Bul ekranını (`FirmaBulView.fxml`) yükler ve gösterir. Mantığı diğer `showView` çağrıları ile aynıdır.
+
+255     public static void main(String[] args) {
+256         launch(args);
+257     }
+258 }
+*   **Satır 255-257: `main` Metodu**
+    *   **Açıklama**: Bu, `MainApp` sınıfının kendi `main` metodudur.
+    *   **`public static void main(String[] args)`**: Java'da bir programın başlangıç noktasıdır. `static` olması, bu metodun bir `MainApp` nesnesi oluşturulmadan doğrudan sınıf adı üzerinden çağrılabileceği anlamına gelir (`MainApp.main(...)`).
+    *   **`launch(args);`**: Bu, JavaFX uygulamasını başlatan komuttur. Bu komut çağrıldığında, JavaFX sistemi `MainApp` sınıfının `start` metodunu çağırır ve uygulama başlar.
+    *   **Ne İşe Yarar?**: Bu metot, uygulamanın doğrudan bu sınıftan başlatılmasını sağlar. Genellikle `Launcher.java` gibi ayrı bir başlatıcı sınıfı kullanıldığında, bu metot doğrudan çalıştırılmaz, ancak yine de JavaFX uygulamasının başlatılması için gereklidir.
+
+*   **Satır 258**: `MainApp` sınıfının kapanış parantezi.

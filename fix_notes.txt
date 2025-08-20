@@ -1,0 +1,29 @@
+Problem:
+When navigating from the 'Firma Bul' (Find Company) page to a company's detail page and then returning, the table displaying search results would clear. The user wanted the table to retain its search results unless they explicitly navigated back to the main menu.
+
+Initial Diagnosis & Attempts:
+- Initially, it was suspected that the 'lastSearchResult' (a List<Firma> in MainApp) might not be correctly persisting or was being cleared. Debugging statements were added, and it was confirmed that 'lastSearchResult' was indeed holding the data.
+- The 'showView' method in MainApp.java was loading a *new* instance of 'FirmaBulViewController' every time the 'Firma Bul' view was displayed. This meant that the 'ObservableList' ('firmaData') within the new controller instance was being re-initialized, even if 'lastSearchResult' was passed. An earlier attempt to remove the '!addToHistory' condition in 'showView' helped ensure 'lastSearchResult' was always applied, but a new controller instance still meant a new 'ObservableList', leading to the perceived 'clearing' of the table.
+
+Solution: Implement Controller Caching
+The core problem was the repeated creation of new 'FirmaBulViewController' instances, which caused the 'firmaData' (the ObservableList bound to the TableView) to be re-initialized.
+
+To fix this, a caching mechanism for the 'FirmaBulViewController' instance was implemented in 'MainApp.java'.
+
+Steps Taken:
+
+1.  **Cache 'FirmaBulViewController' in 'MainApp.java':**
+    -   Added a new member variable: `private FirmaBulViewController firmaBulViewController;` to `MainApp.java`. This variable now holds a single, persistent instance of the 'FirmaBulViewController'.
+
+2.  **Modify 'showFirmaBulView()' in 'MainApp.java' to use the cached instance:**
+    -   Changed the logic within `showFirmaBulView()` to check if `firmaBulViewController` is `null`.
+    -   If `null` (indicating the first time the view is loaded), it loads `FirmaBulView.fxml`, retrieves the controller, stores it in `firmaBulViewController`, and pushes `"view/FirmaBulView.fxml"` onto the `viewHistory` stack.
+    -   If `firmaBulViewController` is not `null` (subsequent loads), it reuses the existing `firmaBulViewController` instance. It directly sets the root node of this cached controller as the content of `rootLayout`. This ensures that the same `ObservableList` (`firmaData`) within the controller is used, preserving its state.
+    -   In both scenarios, `lastSearchResult` and `lastSearchCriteria` are applied to the `firmaBulViewController` to ensure the table and search fields are always up-to-date with the last search.
+
+3.  **Add 'getFirmaBulViewRoot()' to 'FirmaBulViewController.java':**
+    -   To allow `MainApp` to retrieve the root `Node` of the 'Firma Bul' view from the cached controller, `@FXML private VBox rootPane;` was added to `FirmaBulViewController.java`. This `rootPane` is the top-level element of the FXML.
+    -   A public getter method `public Node getFirmaBulViewRoot() { return rootPane; }` was also added to `FirmaBulViewController.java`.
+
+4.  **Modify 'goBack()' in 'MainApp.java' to use 'showFirmaBulView()' directly:**
+    -   The `goBack()` method was updated to explicitly call `showFirmaBulView()` when the `previousViewFxml` (the view being returned to) is `"view/FirmaBulView.fxml"`. This ensures that the caching logic implemented in `showFirmaBulView()` is always triggered when navigating back to the 'Firma Bul' page, guaranteeing state preservation.

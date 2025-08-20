@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.ImageView?>
+
+<VBox fx:id="rootPane" alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ticaretodasi.firma.view.FirmaEkleViewController">
+    <children>
+        <Label text="Yeni Firma Ekle" textFill="#2c3e50">
+            <font>
+                <Font name="Arial Bold" size="24.0" />
+            </font>
+        </Label>
+        <GridPane hgap="10" vgap="10" alignment="CENTER">
+            <children>
+                <Label text="Firma Adı:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="firmaAdiField" promptText="Firma Adı" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                
+
+                <Label text="Üye No / Firma No:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <HBox spacing="10" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <children>
+                        <TextField fx:id="uyeNoField" promptText="Üye Numarası" />
+                        <TextField fx:id="firmaNoField" promptText="Firma Numarası" />
+                    </children>
+                </HBox>
+
+                <Label text="Sektör:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <ComboBox fx:id="sektorComboBox" promptText="Sektör Seçin..." GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                <Label text="İletişim Telefonu:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                <TextField fx:id="iletisimTelefonuField" promptText="İletişim Telefonu" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+                <Label text="Kurumsal Telefon:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                <TextField fx:id="kurumsalTelefonField" promptText="Kurumsal Telefon" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+                <Label text="İletişim Mail:" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+                <TextField fx:id="iletisimMailField" promptText="İletişim Mail" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+                <Label text="Kurumsal Mail:" GridPane.rowIndex="7" GridPane.columnIndex="0" />
+                <TextField fx:id="kurumsalMailField" promptText="Kurumsal Mail" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+                <Label text="Adres:" GridPane.rowIndex="8" GridPane.columnIndex="0" />
+                <TextField fx:id="adresField" promptText="Adres" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+
+                <Label text="Mersis No:" GridPane.rowIndex="9" GridPane.columnIndex="0" />
+                <TextField fx:id="mersisNoField" promptText="Mersis Numarası" GridPane.rowIndex="9" GridPane.columnIndex="1" />
+
+                <Label text="Uyruk:" GridPane.rowIndex="10" GridPane.columnIndex="0" />
+                <ComboBox fx:id="uyrukComboBox" promptText="Uyruk Seçin..." GridPane.rowIndex="10" GridPane.columnIndex="1" />
+
+                <Label text="Vergi No:" GridPane.rowIndex="11" GridPane.columnIndex="0" />
+                <TextField fx:id="vergiNoField" promptText="Vergi Numarası" GridPane.rowIndex="11" GridPane.columnIndex="1" />
+
+                <Label text="Nace Kodu:" GridPane.rowIndex="12" GridPane.columnIndex="0" />
+                <TextField fx:id="naceKoduField" promptText="XX.XX.XX" GridPane.rowIndex="12" GridPane.columnIndex="1" />
+            </children>
+        </GridPane>
+        <HBox spacing="10.0" alignment="CENTER">
+            <children>
+                <Button fx:id="saveButton" onAction="#handleSave" prefWidth="120.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 10;" text="Kaydet" />
+                <Button onAction="#handleGoToMainMenu" prefWidth="150.0" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 10;" text="Ana Menüye Dön" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
